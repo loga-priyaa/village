@@ -1,0 +1,38 @@
+CREATE DATABASE IF NOT EXISTS villageconnect CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE villageconnect;
+
+CREATE TABLE IF NOT EXISTS admins (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ name VARCHAR(100) NOT NULL,
+ email VARCHAR(190) NOT NULL UNIQUE,
+ password_hash VARCHAR(255) NOT NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS households (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ full_name VARCHAR(150) NOT NULL,
+ family_id VARCHAR(50) NOT NULL,
+ phone VARCHAR(25) NULL,
+ village VARCHAR(120) NOT NULL,
+ ward VARCHAR(80) NULL,
+ address TEXT NULL,
+ gender ENUM('Female','Male','Other') NULL,
+ age TINYINT UNSIGNED NULL,
+ occupation VARCHAR(120) NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ INDEX idx_family_id (family_id),
+ INDEX idx_village (village),
+ INDEX idx_full_name (full_name)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS surveys (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ household_id INT UNSIGNED NOT NULL,
+ survey_type VARCHAR(100) NOT NULL,
+ response TEXT NOT NULL,
+ notes TEXT NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ CONSTRAINT fk_survey_household FOREIGN KEY (household_id)
+ REFERENCES households(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
